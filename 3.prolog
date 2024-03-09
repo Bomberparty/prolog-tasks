@@ -322,10 +322,10 @@ printfunctioninfo(N, X):-
             AbsError is -Error
         )
     ),
-    format("function(~a) = ~6f \n", [X, Res1]),
-    format("approxFunction(~a) = ~6f \n", [X, ApproxRes1]),
+    format("function(~a) = ~10f \n", [X, Res1]),
+    format("approxFunction(~a) = ~10f \n", [X, ApproxRes1]),
     format("(n = ~a)\n", [N]),
-    format("AbsError = ~6f\n", [AbsError]),
+    format("AbsError = ~10f\n", [AbsError]),
     !.
 
 start:-
@@ -335,6 +335,7 @@ start:-
     check(Ans).
 
 menu:-
+    write("\033[2J\033[H"),
     writeln("Choose the option: "),
     writeln("\t series - Calculate the error between recursive and directive"),
     writeln("\t goal1 - Check whether the god has the titan ancestors"),
@@ -343,6 +344,7 @@ menu:-
     writeln("\t exit - Terminate the program.").
 
 check([series]):-
+    write("\033[2J\033[H"),
     write("Enter the X: "),
     readln(XL),
     [X|_] = XL,
@@ -350,21 +352,34 @@ check([series]):-
     readln(NL),
     [N|_] = NL,
     printfunctioninfo(N, X),
+    write("Press any key to continue..."),
+    readln(_),
     fail.
 
 check([goal1]):-
+    write("\033[2J\033[H"),
     write("Enter the name of god: "),
     readln(GL),
     [G|_] = GL,
     goal1(G),
+    write("Press any key to continue..."),
+    readln(_),
+    !,
     fail.
 
 check([goal2]):-
+    write("\033[2J\033[H"),
     goal2,
+    write("Press any key to continue..."),
+    readln(_),
+    !,
     fail.
 
 check([goal3]):-
+    write("\033[2J\033[H"),
     goal3,
+    write("Press any key to continue..."),
+    readln(_),
     fail.
 
 check([exit]):-
